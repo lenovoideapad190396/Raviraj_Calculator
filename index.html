@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Raviraj Calculator</title>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: #ffeedd;
+      font-family: Comic Sans MS, cursive, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    h1 {
+      margin: 20px;
+      color: #d35400;
+      font-size: 3em;
+      text-shadow: 2px 2px #f0c674;
+    }
+    .calculator {
+      background: #fff7cc;
+      border-radius: 20px;
+      box-shadow: 0 4px 16px #bbb;
+      padding: 30px;
+      width: 100vw;
+      max-width: 400px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .display {
+      background: #ccf5ff;
+      border-radius: 12px;
+      font-size: 2.5em;
+      padding: 20px;
+      margin-bottom: 20px;
+      color: #555;
+      min-height: 60px;
+      word-wrap: break-word;
+    }
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+      justify-content: center;
+    }
+    button {
+      background: linear-gradient(135deg, #ffcccc, #ffd966, #b6d7a8, #a2c4c9);
+      border: none;
+      border-radius: 12px;
+      color: #444;
+      font-size: 1.8em;
+      padding: 20px;
+      cursor: pointer;
+      transition: transform 0.1s, box-shadow 0.1s;
+      user-select: none;
+    }
+    button:active {
+      transform: scale(0.95);
+      box-shadow: 0 2px 8px #aaa;
+    }
+  </style>
+</head>
+<body>
+  <h1>Raviraj Calculator</h1>
+  <div class="calculator">
+    <div id="display" class="display">0</div>
+    <div class="buttons">
+      <button onclick="addToDisplay('7')">7</button>
+      <button onclick="addToDisplay('8')">8</button>
+      <button onclick="addToDisplay('9')">9</button>
+      <button onclick="addToDisplay('+')">+</button>
+      <button onclick="addToDisplay('4')">4</button>
+      <button onclick="addToDisplay('5')">5</button>
+      <button onclick="addToDisplay('6')">6</button>
+      <button onclick="addToDisplay('-')">-</button>
+      <button onclick="addToDisplay('1')">1</button>
+      <button onclick="addToDisplay('2')">2</button>
+      <button onclick="addToDisplay('3')">3</button>
+      <button onclick="addToDisplay('*')">×</button>
+      <button onclick="addToDisplay('0')">0</button>
+      <button onclick="clearDisplay()">C</button>
+      <button onclick="calculateResult()">=</button>
+      <button onclick="addToDisplay('/')">÷</button>
+    </div>
+  </div>
+  <script>
+    let display = document.getElementById('display');
+    let currentInput = '';
+
+    function addToDisplay(value) {
+      if (currentInput === '0' && value !== '.') {
+        currentInput = value;
+      } else {
+        currentInput += value;
+      }
+      display.textContent = currentInput;
+    }
+
+    function clearDisplay() {
+      currentInput = '';
+      display.textContent = '0';
+    }
+
+    function calculateResult() {
+      try {
+        let result = eval(currentInput.replace(/×/g, '*').replace(/÷/g, '/'));
+        display.textContent = result;
+        currentInput = result.toString();
+      } catch {
+        display.textContent = 'Error!';
+        currentInput = '';
+      }
+    }
+  </script>
+</body>
+</html>
